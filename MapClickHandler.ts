@@ -15,7 +15,7 @@ function updateFooterLinks(feature: FeatureLike) {
 
     // from POTA park markers. get and display POTA specific info
     if (isPark(name)) {
-        $("#potaLink").attr('href', `https://pota.app/#park/${name}`);
+        $("#potaLink").attr('href', `https://pota.app/park/${name}`);
         $("#potaLink").text(res);
         $("#wikiLink").attr('href', `https://pota.miraheze.org/wiki/${title}`);
         $("#wikiLink").text('Wiki')
