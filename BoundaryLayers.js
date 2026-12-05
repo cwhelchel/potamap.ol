@@ -4,9 +4,8 @@ import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector';
 import GeoJSON from 'ol/format/GeoJSON'
 import LayerGroup from 'ol/layer/Group'
-import BaseLayer from 'ol/layer/Base.js';
 import Collection from 'ol/Collection.js';
-import { Icon, Style, Stroke, Fill, Circle, Text } from 'ol/style.js';
+import { Icon, Style, Stroke, Fill, Text } from 'ol/style.js';
 
 import LocData from './LayerData.js'
 import { getActxData } from './ActivationData.js'
@@ -27,27 +26,17 @@ const ffmaStrokeOutline = new Stroke({
     width: 3.0,
 });
 
+const defaultStyle = function (feature, resolution) {
+    // simplify the geometry when zoomed out to help with performance.
+    const tolerance = resolution * 3;
+    const simplifiedGeom = feature.getGeometry().simplify(tolerance);
 
-const defaultStyle = [
-    new Style({
+    return new Style({
+        geometry: simplifiedGeom,
         stroke: stroke,
         fill: new Fill({ color: 'rgba(0,255,255,0.4)' })
-    }),
-];
-
-
-const ffmaStyle = [
-    new Style({
-        stroke: stroke,
-        fill: new Fill({ color: 'rgba(0,255,255,0.4)' }),
-        image: new Circle({
-            radius: 7,
-            fill: new Fill({ color: 'red' }),
-            stroke: new Stroke({ color: 'white', width: 2 }),
-            text: new Text({})
-        }),
-    }),
-];
+    });
+}
 
 const iconStyle = new Style({
     image: new Icon({
@@ -67,16 +56,20 @@ const activatedIconStyle = new Style({
     }),
 });
 
+const trailStyle = function (feature, resolution) {
+    // simplify the geometry when zoomed out to help with performance.
+    const tolerance = resolution * 3;
+    const simplifiedGeom = feature.getGeometry().simplify(tolerance);
 
-const trailStyle = [
-    new Style({
+    return new Style({
+        geometry: simplifiedGeom,
         stroke: new Stroke({
             color: '#33cc8c',
             width: 3.00,
         }),
         fill: new Fill({ color: 'rgba(50,255,100,0.4)' })
-    }),
-];
+    });
+};
 
 function createCountyStyle(county) {
     const countyStyle = [
