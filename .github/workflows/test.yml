@@ -4,12 +4,12 @@
 name: Updater for potamap
 
 on:
-  # Runs on pushes targeting the default branch
-  #   push:
-  #     branches: ['main']
-
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    # Runs at 08:20 UTC every 14 days (twice a month)
+    # Github recommends against running jobs at top-of-hour to avoid delayed runs
+    - cron: '20 08 */14 * *'
 
 permissions:
   contents: write
@@ -60,7 +60,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git status
-          git commit -m "chore: POTAMAP UPDATE TOOL [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+          git commit -m "chore: Update potamap.us data [$(date -u +'%Y-%m-%d %H:%M UTC')]"
           git push
 
       # - name: Archive main source
