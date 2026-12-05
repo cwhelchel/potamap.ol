@@ -2,16 +2,11 @@
 
 import { Map, View } from 'ol';
 import TileLayer from 'ol/layer/Tile';
-import OSM from 'ol/source/OSM';
 import LayerGroup from 'ol/layer/Group'
 import Overlay from 'ol/Overlay.js';
 import { fromLonLat } from 'ol/proj.js';
 import { Style, Stroke, Fill, Icon } from 'ol/style.js';
 import { defaults as defaultControls } from 'ol/control.js';
-
-import KML from 'ol/format/KML.js'
-import VectorLayer from 'ol/layer/Vector.js';
-import VectorSource from 'ol/source/Vector.js';
 
 import LayerSwitcher from 'ol-layerswitcher';
 import Autocomplete from 'bootstrap5-autocomplete'
@@ -34,6 +29,7 @@ import { toLonLat } from 'ol/proj';
 import PotamapPopup from './PotamapPopup.ts';
 import PotamapLanding from './PotamapLanding.ts';
 import QueryParams from './QueryParams.ts';
+import ThemeButtonHandler from './ThemeButtonHandler.ts';
 
 
 const selectStyle = new Style({
@@ -85,10 +81,10 @@ const view = new View({
     zoom: 2
 })
 
-const osmSrc = new OSM();
+const tileLayerCtrl = new TileLayerControl({});
 
 const tileLayer = new TileLayer({
-    source: osmSrc
+    source: tileLayerCtrl.src_
 });
 
 const map = new Map({
@@ -98,7 +94,7 @@ const map = new Map({
     type: 'base',
     view: view,
     controls: defaultControls().extend([
-        new TileLayerControl({ src: osmSrc }),
+        tileLayerCtrl,
         new ZoomToPosControl(),
         new WaypointModeControl()])
 });
@@ -120,6 +116,10 @@ var layerSwitcher = new LayerSwitcher({
 });
 
 map.addControl(layerSwitcher);
+
+// handles the dark/light theme button clicks and sets the tile layer sources
+// accordingly. we dont use the created _themeBtnHandler
+const _themeBtnHandler = new ThemeButtonHandler(map);
 
 // add popup div as map overlay
 const element = document.getElementById('popup');

@@ -64,7 +64,7 @@ export class WaypointModeControl extends Control {
         }
         else {
             m.style.cursor = 'pointer';
-            this.#button.style.backgroundColor = 'var(--ol-background-color)';
+            this.#button.style.backgroundColor = 'transparent';
             footerMidDiv.style.backgroundColor = 'inherit';
             wpStatusSpan.style.color = 'inherit';
             footerMidDiv.style.textAlign = 'left';

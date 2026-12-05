@@ -1,18 +1,25 @@
 /* 
-    Map control
+    Layout and Map control
 */
 
-.map {
-    height: 92%;
+
+html,
+body,
+#map {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.page-wrapper {
+    height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 #map {
-    position: absolute;
-    top: 0px;
-    bottom: 0px;
-    left: 0px;
-    right: 0px;
-    margin-top: 50px;
     z-index: 35;
 }
 
@@ -22,12 +29,6 @@
 
 .navbar-offset {
     margin-top: 50px;
-}
-
-.main-row {
-    position: relative;
-    top: 0;
-    z-index: 45;
 }
 
 /* 
@@ -97,15 +98,14 @@
     color: rgba(var(--bs-secondary-rgb), 0.75);
 }
 
-
 /* 
     Main page footer 
 */
 .footer {
     z-index: 45;
-    position: absolute;
+    /* position: absolute;
     bottom: 0;
-    left: 0;
+    left: 0; */
     height: fit-content;
     font-size: small;
 }
@@ -239,14 +239,12 @@
     left: .5em;
     font-size: 1.2em;
     min-width: 24px;
-    background-color: var(--ol-background-color);
 }
 
 .zoom-pos-control {
     left: .5em;
     font-size: 1.2em;
     min-width: 24px;
-    background-color: var(--ol-background-color);
 }
 
 .wp-mode-control {
@@ -294,6 +292,11 @@
 
     .footer-text-r {
         text-align: left;
+        display: none;
+    }
+
+    .hoverTitle {
+        display: none;
     }
 
     #autocompleteBottomInput {
@@ -310,7 +313,6 @@
     .info-control {
         top: auto;
         bottom: 45px;
-        /* left: 45px; */
     }
 
     .bug-rpt-control {
@@ -377,9 +379,13 @@ MODAL POPUPS and landing popup
     font-size: xx-small;
 }
 
+.modal-header h5 {  
+    margin-right: 2.5em;
+}
+
 .modal-header span {
     text-align: center;
-    margin-left: 1em;
+    text-wrap: nowrap;
 }
 
 .landing-bmc {
@@ -400,4 +406,12 @@ MODAL POPUPS and landing popup
 .old-release-notes p {
     margin-top: 1px;
     margin-bottom: 5px;
+}
+
+/* dark mode */
+.leaflet-layer,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.leaflet-control-attribution {
+    filter: invert(1) hue-rotate(180deg) brightness(1.33);
 }
